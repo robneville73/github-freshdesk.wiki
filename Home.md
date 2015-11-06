@@ -41,7 +41,7 @@ This will be triggered via an observer rule in freshdesk to look for population 
 * newly added note is added as new comment to the issue, prefixed with "@freshdesk"
 
 ## github webhook
-An express endpoints will be created to listen for issue an issue_comment events.
+An express endpoints will be created to listen for issue and issue_comment events.
 
 ### "issue" hook
 "labeled", "unlabeled", "closed" events will be triggered.
