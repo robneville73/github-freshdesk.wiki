@@ -34,3 +34,28 @@ This will be triggered via an observer rule in freshdesk to look for population 
 * connects to github API to lookup issue
 * a new comment is added to the issue that the ticket was closed.
 * issue has "linked" label removed
+
+## github webhook
+An express endpoints will be created to listen for issue an issue_comment events.
+
+### "issue" hook
+"labeled", "unlabeled", "closed" events will be triggered.
+
+#### "labeled" event
+If the incoming label is "linked" and a comment exists on the issue with the URL of a ticket, then:
+* connect to freshdesk API and set "githubissue" field of ticket
+* add note to ticket with link to issue
+* update ticket status to "Waiting on Development"
+
+#### "unlabeled" event
+If the outgoing label is "linked" and a comment exists on the issue with the URL of a ticket, then:
+* connect to freshdesk API and clear "githubissue" field of ticket
+* update ticket status to "Open"
+
+#### "closed" event
+If the ticket contains label "linked" and a comment exists on the issue with the URL of a ticket, then:
+* clear label "linked" from issue
+* connect to freshdesk API and clear "githubissue" field of ticket
+* update ticket status to "Open"
+
+### "issue_comment" hook
