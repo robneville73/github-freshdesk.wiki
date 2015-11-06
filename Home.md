@@ -4,7 +4,7 @@ Basic design is as follows:
 The basic behaviors once a freshdesk ticket (ticket) and github issue (issue) are linked are:
 * when the issue is closed, add a note to the freshdesk ticket and update its status from waiting on development to open and clears the custom ticket field "githubissue"
 * when new notes are added to the ticket, they are created as comments on the issue
-* when a new comment that contains the text "@note" is added to the issue, that comment is copied to the ticket as a new note
+* when a new comment that contains the text "@developer" is added to the issue, that comment is copied to the ticket as a new note
 
 ## freshdesk webhook
 An express endpoint will be created to handle events triggered from freshdesk. The API will accept a ticket number and an action string.
@@ -35,6 +35,11 @@ This will be triggered via an observer rule in freshdesk to look for population 
 * a new comment is added to the issue that the ticket was closed.
 * issue has "linked" label removed
 
+### "createComment" action
+* connects to freshdesk API to get ticket details
+* connects to github API to lookup issue
+* newly added note is added as new comment to the issue, prefixed with "@freshdesk"
+
 ## github webhook
 An express endpoints will be created to listen for issue an issue_comment events.
 
@@ -59,3 +64,5 @@ If the ticket contains label "linked" and a comment exists on the issue with the
 * update ticket status to "Open"
 
 ### "issue_comment" hook
+If the ticket contains label "linked" and a comment exists on the issue with the URL of a ticket AND the new comment begins with "@developer", then:
+* connect to freshdesk API and copy contents of comment as a new note to the referenced ticket.
